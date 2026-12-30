@@ -2,8 +2,8 @@ export const GITHUB_USER = "ANSHSINGH050404";
 
 export const SITE = {
   name: "Ansh Kumar Singh",
-  shortName: "Ansh",
-  title: "Ansh Singh — Full-Stack & Agentic AI Engineer",
+  shortName: "ANSH",
+  title: "ANSH — Full-Stack & Agentic AI Engineer",
   description:
     "Full-stack and agentic AI engineer building production AI products — agentic systems, Next.js, and scalable backends.",
   /**
@@ -44,12 +44,21 @@ export type Project = {
   accent: string;
   year: string;
   link: string;
+  linkLabel?: string;
   featured: boolean;
   metric: string;
   problem: string;
   approach: string;
   result: string;
-  preview: { label: string; gradient: string; image?: string; video?: string };
+  preview: {
+    label: string;
+    gradient: string;
+    image?: string;
+    alt?: string;
+    dimensions?: [number, number];
+    video?: string;
+    demo?: "pulse";
+  };
   /**
    * The public repository behind the project, when one exists. The metrics
    * shown on the card are derived from it — language, last commit, stars —
@@ -59,6 +68,51 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "05",
+    title: "Nodus",
+    subtitle: "Local-first Markdown workspace",
+    desc: "Open a folder of Markdown files, link notes with WikiLinks and explore their connections in a graph. Nodus keeps your notes on disk so you can edit them with any text editor.",
+    stack: ["Rust", "GPUI", "Markdown"],
+    accent: "#ffbe45",
+    year: "2026",
+    link: "https://nodus-pi-sand.vercel.app/",
+    repo: "Nodus",
+    featured: false,
+    metric: "Windows · macOS · Linux",
+    problem: "It’s easy to lose track of related ideas across folders of notes.",
+    approach: "A native Rust editor indexes links directly from Markdown files and maps them in a GPU-rendered graph.",
+    result: "Explore a single note’s neighbors or the entire workspace while keeping your original folder structure.",
+    preview: {
+      label: "Nodus graph view",
+      gradient: "linear-gradient(145deg, #232220, #141516)",
+      image: "/projects/nodus-graph.png",
+      alt: "Nodus file explorer beside a graph of links between Markdown notes",
+      dimensions: [1920, 1080],
+    },
+  },
+  {
+    id: "06",
+    title: "Pulse",
+    subtitle: "Linux terminal system monitor",
+    desc: "Track CPU history, memory, swap and network traffic in one terminal. Sort processes by CPU, memory or PID to see what’s using your machine’s resources.",
+    stack: ["Blood", "C", "Linux"],
+    accent: "#67e8f9",
+    year: "2026",
+    link: "https://github.com/ANSHSINGH050404/Pulse/releases/latest",
+    linkLabel: "Latest release",
+    repo: "Pulse",
+    featured: false,
+    metric: "250 ms sampling · Read-only processes",
+    problem: "A brief CPU spike can disappear before you switch from the system overview to a process list.",
+    approach: "Pulse samples system metrics four times a second and redraws only the terminal rows that change.",
+    result: "Compare recent CPU activity with a sortable process list without leaving the terminal.",
+    preview: {
+      label: "Pulse terminal dashboard",
+      gradient: "linear-gradient(145deg, #101820, #090c10)",
+      demo: "pulse",
+    },
+  },
   {
     id: "01",
     title: "Browseflow",

@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export function GET() {
   const projects = PROJECTS.map(
     (p) =>
-      `- ${p.title} (${p.subtitle}) — ${p.desc}\n  Stack: ${p.stack.join(", ")}\n  Live: ${p.link}`,
+      `- ${p.title} (${p.subtitle}) — ${p.desc}\n  Stack: ${p.stack.join(", ")}\n  ${p.linkLabel ?? "Live"}: ${p.link}`,
   ).join("\n");
 
   const body = `# ${SITE.name}

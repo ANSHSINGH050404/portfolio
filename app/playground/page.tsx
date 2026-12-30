@@ -99,7 +99,7 @@ export default function PlaygroundPage() {
                   textDecoration: "none",
                 }}
               >
-                Live ↗
+                {p.linkLabel ?? "Live"} ↗
               </a>
               {p.repo && (
                 <a

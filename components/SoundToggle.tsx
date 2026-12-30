@@ -2,15 +2,23 @@
 import { useSound } from "../hooks/useSound";
 
 export function SoundToggle() {
-  const { muted, toggle } = useSound();
+  const { muted, toggle, playSfx } = useSound();
 
   return (
     <button
       type="button"
       onClick={toggle}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          playSfx("droplet", { volume: 0.28 });
+        }
+      }}
+      data-sfx-cue
       data-hover
-      aria-label={muted ? "Enable sound effects" : "Disable sound effects"}
+      aria-label={muted ? "Sound off" : "Sound on"}
+      aria-pressed={!muted}
       title={muted ? "Sound effects off" : "Sound effects on"}
+      data-active={!muted}
       className="sound-toggle"
     >
       {muted ? (
@@ -25,6 +33,7 @@ export function SoundToggle() {
           <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" />
         </svg>
       )}
+      <span>Sound {muted ? "off" : "on"}</span>
     </button>
   );
 }

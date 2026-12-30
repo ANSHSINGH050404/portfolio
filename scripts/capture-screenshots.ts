@@ -21,7 +21,9 @@ async function main() {
   const browser = await chromium.launch();
   let failed = 0;
 
-  for (const project of PROJECTS) {
+  // Only regenerate site captures. Native apps use their own previews.
+  const sites = PROJECTS.filter((p) => p.preview.image === `/projects/${p.id}.webp`);
+  for (const project of sites) {
     const pngPath = path.join(OUT_DIR, `${project.id}.png`);
     const webpPath = path.join(OUT_DIR, `${project.id}.webp`);
 
@@ -80,8 +82,8 @@ async function main() {
   await browser.close();
   console.log(
     failed === 0
-      ? `\nDone — ${PROJECTS.length} screenshots in ${OUT_DIR}`
-      : `\n${failed} of ${PROJECTS.length} failed`,
+      ? `\nDone — ${sites.length} screenshots in ${OUT_DIR}`
+      : `\n${failed} of ${sites.length} failed`,
   );
   process.exit(failed === 0 ? 0 : 1);
 }

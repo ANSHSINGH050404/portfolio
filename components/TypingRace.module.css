@@ -1,0 +1,107 @@
+.game {
+  --road: #121021;
+  --player: #b5ef9d;
+  --cpu: #c39bff;
+  position: relative;
+  background: var(--road);
+  color: #efeafa;
+  overflow: hidden;
+  border: 1px solid #39334d;
+  border-radius: 8px;
+  font: 12px/1.5 var(--font-mono);
+  letter-spacing: 0;
+  scroll-margin-top: clamp(70px, 22svh, 162px);
+}
+
+.track {
+  position: relative;
+  aspect-ratio: 320 / 124;
+  background: url("/projects/pass.svg") center / cover no-repeat;
+}
+
+.cpu, .player {
+  position: absolute;
+  width: 11.25%;
+  transition: left 95ms linear;
+}
+
+.cpu { bottom: 22%; color: var(--cpu); }
+.player { bottom: 7%; color: var(--player); }
+
+.console {
+  display: grid;
+  min-height: 115px;
+  padding: 12px clamp(12px, 3vw, 22px);
+  align-content: center;
+  gap: 8px;
+}
+
+.status, .hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status strong { font-weight: 500; color: var(--player); }
+.you::before, .rival::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--player);
+}
+
+.rival::before { background: var(--cpu); }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.start {
+  flex: 1;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 4px;
+  background: #2b2544;
+  border: 1px solid #574479;
+  font-weight: 500;
+  color: #f9f6ff;
+  transition: background 200ms, border-color 200ms;
+}
+
+.start svg { color: var(--cpu); }
+.start:hover { background: #3e325e; border-color: #9e7ecf; }
+
+.entry {
+  position: relative;
+  font-size: 16px;
+  line-height: 32px;
+  height: 32px;
+  color: #a7a0bf;
+  white-space: pre;
+}
+
+.entry input {
+  color: var(--player);
+  font: inherit;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #574479;
+}
+.entry input:focus { outline: none; border-color: var(--player); }
+.entry[data-error="true"] input {
+  color: #ff9c98;
+  border-color: #ff9c98;
+}
+.hint { font-size: 11px; color: #c3bcd6; }
+.hint button { color: #eee6ff; text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
+.hint button:hover { color: var(--player); }

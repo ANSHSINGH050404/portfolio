@@ -64,9 +64,7 @@ export function CommandPalette({
   const go = useCallback(
     (hash: string) => {
       onOpenChange(false);
-      const el = document.querySelector(hash);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      else window.location.hash = hash;
+      requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView());
     },
     [onOpenChange],
   );
@@ -90,23 +88,18 @@ export function CommandPalette({
         run: () => go("#projects"),
       },
       {
-        id: "nav-skills",
-        label: "Go to Skills",
+        id: "nav-race",
+        label: "Play a typing race",
+        keywords: "typerace game cpu unlock prism",
         group: "Navigate",
-        run: () => go("#skills"),
+        run: () => go("#race"),
       },
       {
-        id: "nav-experience",
-        label: "Go to Experience",
+        id: "nav-sculpture",
+        label: "Go to the sculpture",
+        keywords: "art webgl spin knot download png",
         group: "Navigate",
-        keywords: "path journey",
-        run: () => go("#experience"),
-      },
-      {
-        id: "nav-github",
-        label: "Go to GitHub",
-        group: "Navigate",
-        run: () => go("#github"),
+        run: () => go("#about"),
       },
       {
         id: "nav-contact",
@@ -190,7 +183,7 @@ export function CommandPalette({
         id: "go-blog",
         label: "Read the writing",
         hint: `${POSTS.length} posts`,
-        group: "Navigate",
+        group: "Writing",
         keywords: "blog posts articles writing notes",
         run: () => {
           onOpenChange(false);

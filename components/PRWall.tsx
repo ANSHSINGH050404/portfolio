@@ -169,7 +169,6 @@ function PRMarqueeCard({ pr }: { pr: PRCard }) {
       rel="noreferrer"
       data-hover
       className="pr-card"
-      aria-label={`${pr.repo} pull request ${pr.number}: ${pr.title}`}
     >
       <div className="pr-card-top">
         <span className="pr-card-repo">{pr.repo}</span>

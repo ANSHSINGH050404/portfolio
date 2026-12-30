@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "../constants";
+import { SoundToggle } from "./SoundToggle";
 
 const LINKS = [
-  { label: "[01. work]", href: "#projects" },
-  { label: "[02. skills]", href: "#skills" },
-  { label: "[03. path]", href: "#experience" },
-  { label: "[04. contact]", href: "#contact" },
+  { label: "Work", href: "#projects" },
+  { label: "Writing", href: "/blog" },
+  { label: "GitHub", href: SITE.socials.github },
+  { label: "Resume", href: SITE.resumePath },
 ];
 
 interface NavbarProps {
@@ -38,7 +39,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const ids = ["about", ...LINKS.map((l) => l.href.slice(1))];
+    const ids = ["about", "projects"];
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -88,7 +89,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
     <>
       <nav ref={navRef} className="site-nav" aria-label="Primary">
         <a href="#about" className="nav-brand">
-          <span style={{ color: "var(--accent)" }}>&gt;</span> {SITE.host} <span style={{ fontSize: 11, color: "var(--dim)" }}>[v2.4]</span>
+          <svg width="26" height="26" viewBox="0 -2 32 32" fill="none" stroke="var(--accent)" strokeWidth="2.1" aria-hidden>
+            <path d="M16 10.3C20.1 10.3 24.1 11.9 26.5 14.4C28.8 16.8 29.4 19.9 28.2 22C27 24.2 24 25.2 20.7 24.4C17.4 23.6 14 20.9 11.9 17.4C9.9 13.8 9.3 9.5 10.2 6.2C11.1 3 13.5 .9 16 .9S20.9 3 21.8 6.2C22.7 9.5 22.1 13.8 20.1 17.4C18 20.9 14.6 23.6 11.3 24.4C8 25.2 5 24.2 3.8 22C2.6 19.9 3.2 16.8 5.5 14.4C7.9 11.9 11.9 10.3 16 10.3Z" />
+          </svg>
+          {SITE.shortName}
         </a>
 
         <div className="nav-links hide-mob">
@@ -97,6 +101,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               key={l.href}
               href={l.href}
               className={`nl ${active === l.href.slice(1) ? "active" : ""}`}
+              aria-current={active === l.href.slice(1) ? "location" : undefined}
             >
               {l.label}
             </a>
@@ -104,12 +109,13 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
         </div>
 
         <div className="nav-actions">
+          <SoundToggle />
           <div className="nav-utilities hide-mob">
             <button
               type="button"
               onClick={onOpenCommand}
               className="cmd-trigger"
-              aria-label="Open command palette"
+              aria-label="Open command palette, ⌘K"
               title="Command palette (Ctrl/⌘ K)"
             >
               <kbd>⌘K</kbd>
@@ -151,6 +157,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               key={l.href}
               href={l.href}
               className={`mobile-menu-link ${active === l.href.slice(1) ? "active" : ""}`}
+              aria-current={active === l.href.slice(1) ? "location" : undefined}
               onClick={() => setMenuOpen(false)}
               style={{ transitionDelay: menuOpen ? `${0.04 * i}s` : "0s" }}
             >

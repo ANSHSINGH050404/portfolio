@@ -23,6 +23,7 @@ export function ResumeDownload() {
 
   return (
     <div
+      id="resume"
       ref={ref}
       className={`fi ${visible ? "in" : ""}`}
       style={{ transitionDelay: "0.1s" }}

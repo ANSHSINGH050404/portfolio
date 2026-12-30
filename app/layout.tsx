@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: "%s · Ansh Singh",
+    template: "%s · ANSH",
   },
   description: SITE.description,
   keywords: [

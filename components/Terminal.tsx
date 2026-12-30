@@ -16,7 +16,7 @@ type Line = { type: "in" | "out" | "err" | "sys"; text: string };
 
 const WELCOME: Line[] = [
   { type: "sys", text: `${SITE.host} terminal v1.0 — type \`help\` to begin` },
-  { type: "sys", text: "hint: open anytime with backtick `  or  ⌘K → Open terminal" },
+  { type: "out", text: "Try `whoami`, `projects` or `race`." },
 ];
 
 function downloadResume() {
@@ -82,7 +82,7 @@ export function Terminal({ open, onClose }: TerminalProps) {
             { type: "out", text: "  skills        Tech stack" },
             { type: "out", text: "  stats         Live numbers from GitHub" },
             { type: "out", text: "  projects      List projects" },
-            { type: "out", text: "  open <id>     Open project (01, 02, 03, 04)" },
+            { type: "out", text: `  open <id>     Open project (${PROJECTS.map(p => p.id).sort().join(", ")})` },
             { type: "out", text: "  blog          List writing" },
             { type: "out", text: "  contact       Email + socials" },
             { type: "out", text: "  hire          Get hire-ready links" },
@@ -91,6 +91,8 @@ export function Terminal({ open, onClose }: TerminalProps) {
             { type: "out", text: "  email         Copy email to clipboard" },
             { type: "out", text: "  github        Open GitHub" },
             { type: "out", text: "  sound         Toggle click sounds" },
+            { type: "out", text: "  race          Go to the typing race" },
+            { type: "out", text: "  art           Go to the sculpture" },
             { type: "out", text: "  clear         Clear screen" },
             { type: "out", text: "  matrix        ??" },
             { type: "out", text: "  exit / close  Close terminal" },
@@ -286,6 +288,13 @@ export function Terminal({ open, onClose }: TerminalProps) {
           window.open(SITE.socials.github, "_blank", "noopener,noreferrer");
           push({ type: "out", text: "Opening GitHub…" });
           break;
+        case "race":
+        case "art":
+          onClose();
+          requestAnimationFrame(() => {
+            window.location.hash = name === "race" ? "race" : "about";
+          });
+          break;
         case "sound":
           toggleSound();
           push({
@@ -400,7 +409,7 @@ export function Terminal({ open, onClose }: TerminalProps) {
             </div>
           ))}
           <form onSubmit={onSubmit} className="term-prompt">
-            <span className="term-ps1">guest@{SITE.host}:~$</span>
+            <span className="term-ps1">guest<span>@{SITE.host}</span>:~$</span>
             <input
               ref={inputRef}
               value={input}
