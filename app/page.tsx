@@ -3,6 +3,7 @@ import { useState, lazy, Suspense, type CSSProperties, type PointerEvent } from 
 import { TypingRace } from "../components/TypingRace";
 import { ProjectIndex } from "../components/ProjectIndex";
 import { HeroKnot } from "../components/HeroKnot";
+import { PortfolioExtras, NodusFeature } from "../components/PortfolioExtras";
 import { Navbar } from "../components/Navbar";
 
 import { ToastProvider } from "../components/Toast";
@@ -69,13 +70,14 @@ function PortfolioInner() {
                   <h1 id="hero-title" className="greeting">
                     {SITE.shortName}
                   </h1>
+                  <p className="identity">Ansh Singh ? Noida, India</p>
 
                   <p className="hero-tagline">
                     Full-stack &amp; agentic AI engineer.
                   </p>
 
                   <p className="hero-summary">
-                    I build browser agents, research tools and games you can play with friends.
+                    I build tools that keep people in control, from local Markdown workspaces to browser agents and real-time games.
                   </p>
 
                   <div className="hero-actions">
@@ -102,6 +104,7 @@ function PortfolioInner() {
                 <h2 id="highlights-heading" className="section-heading">
                   Work
                 </h2>
+                <NodusFeature />
                 {TYPE_RACE_PROJECT && (
                   <article className="featured-project-card">
                     <TypingRace best={best} onPrism={() => setFinish(prism)} />
@@ -134,7 +137,8 @@ function PortfolioInner() {
                 <ProjectIndex projects={PROJECTS.filter((p) => p !== TYPE_RACE_PROJECT)} />
               </section>
 
-              <footer id="contact" className="site-footer">
+              <PortfolioExtras onFinish={setFinish} />
+              <footer className="site-footer">
                 <span>© 2026 {SITE.shortName}</span>
                 <nav className="footer-links" aria-label="Social links">
                   <a href={SITE.socials.github} target="_blank" rel="noreferrer" data-sfx-cue onPointerEnter={playFooterHover}>GitHub</a>

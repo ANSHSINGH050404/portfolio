@@ -18,6 +18,7 @@ export function mountKnot(
   let last = 0;
   let drag: PointerEvent | null = null;
   let moved = false;
+  let gravity = false;
   let speedX = 0;
   let speedY = 0;
   let hoverX = 0;
@@ -26,7 +27,7 @@ export function mountKnot(
   let tiltY = 0;
 
   function draw() {
-    renderer?.draw({ ...pose, yaw: pose.yaw + tiltX, pitch: pose.pitch + tiltY });
+    renderer?.draw({ ...pose, progress: gravity ? 0.5 : pose.progress, yaw: pose.yaw + tiltX, pitch: pose.pitch + tiltY });
   }
 
   function animate(now: number) {
@@ -156,6 +157,15 @@ export function mountKnot(
   const events = new AbortController();
   const { signal } = events;
   document.addEventListener("visibilitychange", update, { signal });
+  window.addEventListener("keydown", (event) => {
+    if ((event.target as HTMLElement).closest("input,textarea,[contenteditable]")) return;
+    if (event.shiftKey && event.key.toLowerCase() === "g") { gravity = !gravity; draw(); }
+  }, { signal });
+  window.addEventListener("scroll", () => {
+    if (motion.matches || paused) return;
+    pose.yaw = window.scrollY * 0.001;
+    draw();
+  }, { signal, passive: true });
   motion.addEventListener("change", preference, { signal });
   canvas.addEventListener("webglcontextlost", lost, { signal });
   canvas.addEventListener("webglcontextrestored", update, { signal });

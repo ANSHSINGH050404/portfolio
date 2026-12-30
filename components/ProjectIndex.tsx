@@ -64,6 +64,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                   )}
                   <div>
                     <p>{p.desc}</p>
+                    <details className="engineering"><summary>Engineering decisions</summary><h4>The problem</h4><p>{p.problem}</p><h4>The approach</h4><p>{p.approach}</p><h4>The outcome</h4><p>{p.result}</p></details>
                     <p className="project-stack">{p.stack.join(" / ")}</p>
                     <a href={p.link} target="_blank" rel="noreferrer">{p.linkLabel ?? "Visit project"} ↗</a>
                     {p.repo && (

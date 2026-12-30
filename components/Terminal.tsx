@@ -93,6 +93,7 @@ export function Terminal({ open, onClose }: TerminalProps) {
             { type: "out", text: "  sound         Toggle click sounds" },
             { type: "out", text: "  race          Go to the typing race" },
             { type: "out", text: "  art           Go to the sculpture" },
+            { type: "out", text: "  ascii         Toggle ASCII typography" },
             { type: "out", text: "  clear         Clear screen" },
             { type: "out", text: "  matrix        ??" },
             { type: "out", text: "  exit / close  Close terminal" },
@@ -287,6 +288,10 @@ export function Terminal({ open, onClose }: TerminalProps) {
         case "github":
           window.open(SITE.socials.github, "_blank", "noopener,noreferrer");
           push({ type: "out", text: "Opening GitHub…" });
+          break;
+        case "ascii":
+          document.documentElement.dataset.ascii = document.documentElement.dataset.ascii === "true" ? "false" : "true";
+          push({ type: "out", text: "ASCII typography toggled." });
           break;
         case "race":
         case "art":
