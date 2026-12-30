@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+.fluid-title { display: inline-block; position: relative; }
+.fluid-defs { position: absolute; pointer-events: none; }
+.fluid-letters {
+  display: inline-block;
+  color: var(--fg);
+  background: linear-gradient(115deg, var(--fg) 15%, var(--accent) 38%, var(--fg) 51%, var(--accent) 64%, var(--fg) 85%);
+  background-size: 250% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fluid-letters { animation: fluid-light 9s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .fluid-letters { filter: none !important; background: none; -webkit-text-fill-color: currentColor; }
+}
+@keyframes fluid-light {
+  from { background-position: 0% 30%; }
+  to { background-position: 100% 70%; }
+}
+
 :root {
   /* Surfaces — aetosdios.xyz aesthetic: pure black, warm off-white, sage accent */
   --bg: #000000;
@@ -2787,3 +2809,4 @@ html[data-lighting=day] .hero-knot { filter:brightness(1.08); }
 html[data-lighting=night] .hero-knot { filter:brightness(.94) saturate(.94); }
 .extras-section { overflow: clip; } .extras-section > section { padding-inline: 0; } .experiment-grid article, .nodus-feature > div { min-width: 0; }
 .extras-section { overflow: hidden; max-width: 100%; } .extras-section .fi { max-width: 100%; margin-inline: 0 !important; }
+.portfolio { overflow-x: clip; }

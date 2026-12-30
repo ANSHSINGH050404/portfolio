@@ -5,6 +5,8 @@ import { ProjectIndex } from "../components/ProjectIndex";
 import { HeroKnot } from "../components/HeroKnot";
 import { PortfolioExtras, NodusFeature } from "../components/PortfolioExtras";
 import { Navbar } from "../components/Navbar";
+import { FluidTitle } from "../components/FluidTitle";
+import { AnimeCompanion } from "../components/AnimeCompanion";
 
 import { ToastProvider } from "../components/Toast";
 import { finishes, prism } from "../lib/knot";
@@ -68,7 +70,7 @@ function PortfolioInner() {
               <section id="about" className="hero-intro" aria-labelledby="hero-title">
                 <div className="hero-copy">
                   <h1 id="hero-title" className="greeting">
-                    {SITE.shortName}
+                    <FluidTitle>{SITE.shortName}</FluidTitle>
                   </h1>
                   <p className="identity">Ansh Singh ? Noida, India</p>
 
@@ -150,6 +152,7 @@ function PortfolioInner() {
             </div>
           </div>
         </main>
+        <AnimeCompanion />
 
         {cmdOpen && (
           <Suspense fallback={null}>
