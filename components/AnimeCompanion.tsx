@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { mountCat } from "../lib/catMotion";
 import styles from "./AnimeCompanion.module.css";
 
 const storageKey = "ansh-companion-hidden";
@@ -24,76 +25,8 @@ export function AnimeCompanion() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const el = root.current!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const pointer = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 701px)");
-    let x = innerWidth - 94, y = innerHeight - 130;
-    let tx = x, ty = y, eyeX = 0, eyeY = 0, frame = 0, last = 0;
-    let following = false;
-    let velocity = 0;
-    const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
-    const draw = () => {
-      el.style.setProperty("--pet-x", x + "px");
-      el.style.setProperty("--pet-y", y + "px");
-      el.style.setProperty("--eye-x", eyeX + "px");
-      el.style.setProperty("--eye-y", eyeY + "px");
-    };
-    function animate(now: number) {
-      frame = 0;
-      const dt = Math.min((now - last) / 1000, .05);
-      last = now;
-      const dx = tx - x, dy = ty - y;
-      const distance = Math.hypot(dx, dy);
-      // Accelerate out of the corner, then ease to a stop beside the cursor.
-      const desiredSpeed = Math.min(230, distance * 5);
-      velocity += (desiredSpeed - velocity) * (1 - Math.exp(-8 * dt));
-      const step = Math.min(distance, velocity * dt);
-      if (distance > 1) {
-        x += dx / distance * step;
-        y += dy / distance * step;
-      }
-      el.dataset.running = String(Math.hypot(tx - x, ty - y) > 3);
-      if (Math.abs(dx) > 5) el.style.setProperty("--facing", dx < 0 ? "-1" : "1");
-      draw();
-      if (Math.abs(x - tx) + Math.abs(y - ty) > 1) frame = requestAnimationFrame(animate);
-      else { velocity = 0; el.dataset.running = "false"; }
-    }
-    function move(e: PointerEvent) {
-      if (!pointer.matches || e.pointerType !== "mouse" || motion.matches || document.hidden) return;
-      if (e.target instanceof Element && e.target.closest("[data-companion]")) return;
-      // Run to just below the cursor so the cat never covers its click target.
-      tx = clamp(e.clientX - 40, 8, innerWidth - 92);
-      ty = clamp(e.clientY + 14, 72, innerHeight - 120);
-      eyeX = clamp((e.clientX - x - 40) / 80, -2.5, 2.5);
-      eyeY = clamp((e.clientY - y - 45) / 80, -1.5, 1.5);
-      following = true;
-      el.dataset.chasing = "true";
-      if (!frame && el.dataset.hidden !== "true") { last = performance.now(); frame = requestAnimationFrame(animate); }
-    }
-    function reset() {
-      cancelAnimationFrame(frame); frame = 0; velocity = 0; el.dataset.running = "false";
-      if (!following || !pointer.matches || motion.matches) {
-        x = tx = innerWidth - 94; y = ty = innerHeight - 130;
-      }
-      x = clamp(x, 8, innerWidth - 92); y = clamp(y, 72, innerHeight - 120);
-      draw();
-    }
-    function home() {
-      following = false;
-      el.dataset.chasing = "false";
-      reset();
-    }
-    function visibility() { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } }
-    const controller = new AbortController();
-    const { signal } = controller;
-    window.addEventListener("pointermove", move, { passive: true, signal });
-    window.addEventListener("resize", reset, { passive: true, signal });
-    document.addEventListener("visibilitychange", visibility, { signal });
-    motion.addEventListener("change", reset, { signal });
-    pointer.addEventListener("change", reset, { signal });
-    window.addEventListener("ansh-cat-home", home, { signal });
-    reset();
-    return () => { controller.abort(); cancelAnimationFrame(frame); if (timer.current) clearTimeout(timer.current); };
+    const dispose = mountCat(root.current!);
+    return () => { dispose(); if (timer.current) clearTimeout(timer.current); };
   }, []);
 
   function toggle() {
@@ -112,6 +45,7 @@ export function AnimeCompanion() {
       data-wave={waving}
       data-sfx-cue
       onClick={() => {
+        window.dispatchEvent(new Event("ansh-cat-pet"));
         setWaving(true);
         if (timer.current) clearTimeout(timer.current);
         timer.current = setTimeout(() => setWaving(false), 1600);
@@ -119,8 +53,16 @@ export function AnimeCompanion() {
     >
       <span className={styles.hello} aria-hidden>{waving ? "Purr!" : ""}</span>
       <span className={styles.cornerHint} aria-hidden>Move your cursor. I’ll chase!</span>
+      <span className={styles.heart} aria-hidden>?</span>
       <svg viewBox="0 0 120 90" fill="none" aria-hidden>
         <ellipse cx="59" cy="83" rx="39" ry="4" fill="#000" opacity=".2"/>
+        <g className={styles.resting}>
+          <ellipse cx="56" cy="61" rx="32" ry="21" fill="#e9e0cd" stroke="#73685e" strokeWidth="2"/>
+          <path d="M40 76q-35-8-18-29" stroke="#b3a28d" strokeWidth="8" strokeLinecap="round"/>
+          <path d="m68 44 1-19 14 10 14-9 2 20q13 25-15 27-22-2-16-29" fill="#eee5d5" stroke="#73685e" strokeWidth="2"/>
+          <path d="m74 52 7 1m8 0 7-1m-15 7 4 2 3-2" stroke="#73685e" strokeWidth="2" strokeLinecap="round"/>
+          <path d="m44 47 1 7m8-10v8" stroke="#b3a28d" strokeWidth="4" strokeLinecap="round"/>
+        </g>
         <g className={styles.facing}>
           <g className={styles.body}>
             <path className={styles.tail} d="M30 53C8 56 4 37 12 28c5-6 12-2 8 3-9 13 4 13 13 12" fill="#ded5c4" stroke="#73685e" strokeWidth="2"/>
@@ -130,6 +72,7 @@ export function AnimeCompanion() {
             <path d="m43 34 2 10m8-12 1 10m9-8-1 9" stroke="#b3a28d" strokeWidth="5" strokeLinecap="round"/>
             <g className={styles.frontLeg}><path d="m42 62-2 16q-8 1-7 5h16l8-20" fill="#f2ebdd" stroke="#73685e" strokeWidth="2" strokeLinejoin="round"/></g>
             <g className={styles.nearFrontLeg}><path d="m79 61 4 16q-6 2-5 6h15l-1-26" fill="#f2ebdd" stroke="#73685e" strokeWidth="2" strokeLinejoin="round"/></g>
+            <g className={styles.head}>
             <path d="M69 42 66 14l18 12 17-11 4 28q10 25-17 28-27 0-25-20Z" fill="#eee5d5" stroke="#73685e" strokeWidth="2" strokeLinejoin="round"/>
             <path d="m71 22 2 15 8-7m12 0 7-8 1 15" fill="#dca6a4"/>
             <path d="m84 29 3 8m5-9-1 8" stroke="#b3a28d" strokeWidth="3" strokeLinecap="round"/>
@@ -141,10 +84,15 @@ export function AnimeCompanion() {
             <path d="m86 53 3 2 3-2Z" fill="#b67d7b"/>
             <path d="M89 55v3m0 0q-4 4-7 0m7 0q4 4 7 0" stroke="#73685e" strokeWidth="1.2" strokeLinecap="round"/>
             <path d="m73 53-12-2m12 6-11 2m39-6 12-2m-12 6 11 2" stroke="#aa9785" strokeWidth="1.2" strokeLinecap="round"/>
+            </g>
           </g>
         </g>
+        <text className={styles.zzz} x="78" y="23" fill="#dce5d1" fontSize="14">z z Z</text>
       </svg>
     </button>
+    <div className={styles.cushion} aria-hidden>
+      <svg viewBox="0 0 100 30"><ellipse cx="50" cy="17" rx="45" ry="11" fill="#5c7056" stroke="#a0b58c" strokeWidth="2"/><ellipse cx="50" cy="14" rx="35" ry="6" fill="#7b946d"/></svg>
+    </div>
     <div className={styles.controls}>
     {!hidden && <button type="button" onClick={() => window.dispatchEvent(new Event("ansh-cat-home"))} data-sfx-cue>Back to corner</button>}
     <button type="button" className={styles.toggle} onClick={toggle} data-sfx-cue>
@@ -154,4 +102,3 @@ export function AnimeCompanion() {
     </div>
   </div>;
 }
-

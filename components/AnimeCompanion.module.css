@@ -27,10 +27,44 @@
 .frontLeg, .backLeg { transform-origin: 44px 60px; }
 .nearFrontLeg, .backFrontLeg { transform-origin: 82px 60px; }
 .companion[data-running=true] .frontLeg,
-.companion[data-running=true] .backFrontLeg { animation: stride .28s ease-in-out infinite alternate; }
+.companion[data-running=true] .backFrontLeg { animation: stride var(--stride, .28s) ease-in-out infinite alternate; }
 .companion[data-running=true] .backLeg,
-.companion[data-running=true] .nearFrontLeg { animation: stride .28s ease-in-out infinite alternate-reverse; }
-.companion[data-running=true] .body { animation: bound .28s ease-in-out infinite alternate; }
+.companion[data-running=true] .nearFrontLeg { animation: stride var(--stride, .28s) ease-in-out infinite alternate-reverse; }
+.companion[data-running=true] .body { animation: bound var(--stride, .28s) ease-in-out infinite alternate; }
+.companion[data-running=true] .character { pointer-events: none; }
+.head { transform-origin: 84px 62px; }
+.resting, .zzz { display: none; }
+.cushion {
+  position: absolute;
+  right: 4px;
+  bottom: 47px;
+  width: 100px;
+  height: 30px;
+  z-index: -1;
+}
+.cushion svg { width: 100%; height: 100%; }
+.companion[data-hidden=true] .cushion { display: none; }
+.heart {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  color: #f5a4b6;
+  font-size: 22px;
+  opacity: 0;
+}
+.character[data-wave=true] .heart { animation: love 1.5s ease-out; }
+.character[data-wave=true] .tail { transform: rotate(24deg); animation: tail .6s ease-in-out infinite; }
+.companion[data-pose=crouch] .body { transform: scaleY(.8); }
+.companion[data-pose=brake] .body { transform: rotate(-4deg); animation-duration: .38s; }
+.companion[data-pose=pounce] .body { animation: pounce .46s ease-out both; }
+.companion[data-pose=look] .head { animation: look 3s ease-in-out infinite; }
+.companion[data-pose=groom] .head { animation: groom 1s ease-in-out infinite; }
+.companion[data-pose=groom] .nearFrontLeg { transform: rotate(-65deg); }
+.companion[data-pose=sit] .body { transform: scaleX(.85) translateY(3px); }
+.companion[data-pose=sit] .backLeg { transform: rotate(-60deg); }
+.companion[data-pose=sleep] .facing { display: none; }
+.companion[data-pose=sleep] .resting { display: block; transform-origin: 55px 78px; animation: breathe 4s ease-in-out infinite; }
+.companion[data-pose=sleep] .zzz { display: block; animation: sleepy 3s ease-in-out infinite; }
 .character[data-wave=true] .eyes { transform: scaleY(.15); animation: none; }
 .hello {
   position: absolute;
@@ -83,9 +117,15 @@
 @keyframes wave { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(-24deg); } }
 @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.3px); } }
 @keyframes stride { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-@keyframes bound { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-3px) rotate(2deg); } }
+@keyframes bound { from { transform: translateY(0) rotate(var(--lean, 0deg)); } to { transform: translateY(-3px) rotate(var(--lean, 0deg)); } }
+@keyframes pounce { 0% { transform: scaleY(.85); } 45% { transform: translate(6px,-13px) rotate(-5deg); } 80% { transform: translateY(0) scaleY(.85); } 100% { transform: none; } }
+@keyframes groom { 0%,100% { transform: rotate(0deg); } 50% { transform: translateY(4px) rotate(-12deg); } }
+@keyframes look { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes sleepy { 0%,100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+@keyframes love { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-28px) scale(1.15); } }
 @keyframes tail { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
 @media (prefers-reduced-motion: reduce) {
   .companion * { animation: none !important; }
+  .character[data-wave=true] .heart { opacity: 1; }
   .character[data-wave=true] .arm { animation: none; transform: rotate(-20deg); }
 }
